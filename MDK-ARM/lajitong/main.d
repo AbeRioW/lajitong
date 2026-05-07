@@ -31,4 +31,5 @@ lajitong\main.o: ../Core/Inc/tim.h
 lajitong\main.o: ../Core/Inc/gpio.h
 lajitong\main.o: ../APP/oled.h
 lajitong\main.o: ../APP/hcsr04.h
+lajitong\main.o: ../APP/uln2003.h
 lajitong\main.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h

@@ -25,6 +25,7 @@
 /* USER CODE BEGIN Includes */
 #include "oled.h"
 #include "hcsr04.h"
+#include "uln2003.h"
 #include <stdio.h>
 /* USER CODE END Includes */
 
@@ -46,7 +47,8 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+uint8_t sr505_high_count = 0;  // SR505连续高电平计数
+uint8_t motor_active = 0;      // 电机是否正在动作
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -91,10 +93,9 @@ int main(void)
   MX_GPIO_Init();
   MX_TIM4_Init();
   /* USER CODE BEGIN 2 */
-//  OLED_Init();
-//  OLED_Clear();
-//  OLED_ShowString(0, 0, (uint8_t*)"Distance1:", 8, 1);
-//  OLED_ShowString(0, 8, (uint8_t*)"Distance2:", 8, 1);
+  OLED_Init();
+  OLED_Clear();
+  ULN2003_Init();
   OLED_Refresh();
   /* USER CODE END 2 */
 
@@ -105,6 +106,33 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    // SR505检测
+    if (HAL_GPIO_ReadPin(sr505_GPIO_Port, sr505_Pin) == GPIO_PIN_SET) {
+        sr505_high_count++;
+        if (sr505_high_count >= 5 && motor_active == 0) {
+            // 连续5次高电平，启动检测
+            sr505_high_count = 0;
+            motor_active = 1;
+            
+            // 启动HCSR04 CH1检测距离
+            HCSR04_Start();
+            HAL_Delay(200);
+            float distance1 = HCSR04_GetDistance();
+            
+            // 若距离小于40，转动电机90度
+            if (distance1 > 0 && distance1 < 40) {
+                ULN2003_Rotate(90);
+                HAL_Delay(1000);  // 等待1秒后可以复位
+                ULN2003_Rotate(-90);  // 可选：复位到原位
+            }
+            
+            motor_active = 0;
+        }
+    } else {
+        sr505_high_count = 0;  // 低电平重置计数
+    }
+    
+    // 正常显示距离和高度
     // 传感器1
     HCSR04_Start();
     HAL_Delay(200);

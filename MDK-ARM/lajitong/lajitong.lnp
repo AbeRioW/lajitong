@@ -21,6 +21,7 @@
 "lajitong\system_stm32f1xx.o"
 "lajitong\oled.o"
 "lajitong\hcsr04.o"
+"lajitong\uln2003.o"
 --strict --scatter "lajitong\lajitong.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

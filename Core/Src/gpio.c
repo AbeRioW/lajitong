@@ -54,6 +54,9 @@ void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(GPIOC, OLED_SCL_Pin|OLED_SDA_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOA, ULN2003_IN4_Pin|ULN2003_IN3_Pin|ULN2003_IN2_Pin|ULN2003_IN1_Pin, GPIO_PIN_SET);
+
+  /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, Trig1_Pin|Trig2_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pins : OLED_SCL_Pin OLED_SDA_Pin */
@@ -62,6 +65,19 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : ULN2003_IN4_Pin ULN2003_IN3_Pin ULN2003_IN2_Pin ULN2003_IN1_Pin */
+  GPIO_InitStruct.Pin = ULN2003_IN4_Pin|ULN2003_IN3_Pin|ULN2003_IN2_Pin|ULN2003_IN1_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : sr505_Pin */
+  GPIO_InitStruct.Pin = sr505_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+  HAL_GPIO_Init(sr505_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pins : Trig1_Pin Trig2_Pin */
   GPIO_InitStruct.Pin = Trig1_Pin|Trig2_Pin;

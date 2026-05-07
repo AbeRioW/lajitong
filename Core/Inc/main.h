@@ -61,6 +61,16 @@ void Error_Handler(void);
 #define OLED_SCL_GPIO_Port GPIOC
 #define OLED_SDA_Pin GPIO_PIN_14
 #define OLED_SDA_GPIO_Port GPIOC
+#define ULN2003_IN4_Pin GPIO_PIN_4
+#define ULN2003_IN4_GPIO_Port GPIOA
+#define ULN2003_IN3_Pin GPIO_PIN_5
+#define ULN2003_IN3_GPIO_Port GPIOA
+#define ULN2003_IN2_Pin GPIO_PIN_6
+#define ULN2003_IN2_GPIO_Port GPIOA
+#define ULN2003_IN1_Pin GPIO_PIN_7
+#define ULN2003_IN1_GPIO_Port GPIOA
+#define sr505_Pin GPIO_PIN_8
+#define sr505_GPIO_Port GPIOA
 #define Trig1_Pin GPIO_PIN_7
 #define Trig1_GPIO_Port GPIOB
 #define Trig2_Pin GPIO_PIN_8
