@@ -1,0 +1,27 @@
+--cpu Cortex-M3
+"lajitong\startup_stm32f103xb.o"
+"lajitong\main.o"
+"lajitong\gpio.o"
+"lajitong\tim.o"
+"lajitong\stm32f1xx_it.o"
+"lajitong\stm32f1xx_hal_msp.o"
+"lajitong\stm32f1xx_hal_gpio_ex.o"
+"lajitong\stm32f1xx_hal_tim.o"
+"lajitong\stm32f1xx_hal_tim_ex.o"
+"lajitong\stm32f1xx_hal.o"
+"lajitong\stm32f1xx_hal_rcc.o"
+"lajitong\stm32f1xx_hal_rcc_ex.o"
+"lajitong\stm32f1xx_hal_gpio.o"
+"lajitong\stm32f1xx_hal_dma.o"
+"lajitong\stm32f1xx_hal_cortex.o"
+"lajitong\stm32f1xx_hal_pwr.o"
+"lajitong\stm32f1xx_hal_flash.o"
+"lajitong\stm32f1xx_hal_flash_ex.o"
+"lajitong\stm32f1xx_hal_exti.o"
+"lajitong\system_stm32f1xx.o"
+"lajitong\oled.o"
+"lajitong\hcsr04.o"
+--strict --scatter "lajitong\lajitong.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "lajitong.map" -o lajitong\lajitong.axf
