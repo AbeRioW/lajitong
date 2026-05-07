@@ -63,6 +63,8 @@ void Error_Handler(void);
 #define OLED_SDA_GPIO_Port GPIOC
 #define Trig1_Pin GPIO_PIN_7
 #define Trig1_GPIO_Port GPIOB
+#define Trig2_Pin GPIO_PIN_8
+#define Trig2_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 

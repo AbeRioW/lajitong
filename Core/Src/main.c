@@ -91,9 +91,10 @@ int main(void)
   MX_GPIO_Init();
   MX_TIM4_Init();
   /* USER CODE BEGIN 2 */
-  OLED_Init();
-  OLED_Clear();
-  OLED_ShowString(0, 0, (uint8_t*)"Distance:", 8, 1);
+//  OLED_Init();
+//  OLED_Clear();
+//  OLED_ShowString(0, 0, (uint8_t*)"Distance1:", 8, 1);
+//  OLED_ShowString(0, 8, (uint8_t*)"Distance2:", 8, 1);
   OLED_Refresh();
   /* USER CODE END 2 */
 
@@ -104,16 +105,28 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    // 传感器1
     HCSR04_Start();
-    HAL_Delay(60);
-    float distance = HCSR04_GetDistance();
-    char buffer[20];
-    sprintf(buffer, "%.1f cm", distance);
+    HAL_Delay(200);
+    float distance1 = HCSR04_GetDistance();
+    
+    // 传感器2
+    HCSR04_Start2();
+    HAL_Delay(200);
+    float distance2 = HCSR04_GetDistance2();
+    
+    char buffer1[20], buffer2[20];
+    sprintf(buffer1, "%.1f", distance1);
+    sprintf(buffer2, "%.1f", distance2);
+    
     OLED_Clear();
     OLED_ShowString(0, 0, (uint8_t*)"Distance:", 8, 1);
-    OLED_ShowString(54, 0, (uint8_t*)buffer, 8, 1);
+    OLED_ShowString(60, 0, (uint8_t*)buffer1, 8, 1);
+    OLED_ShowString(0, 8, (uint8_t*)"Height:", 8, 1);
+    OLED_ShowString(45, 8, (uint8_t*)buffer2, 8, 1);
     OLED_Refresh();
-    HAL_Delay(100);
+    
+    HAL_Delay(200);
   }
   /* USER CODE END 3 */
 }
