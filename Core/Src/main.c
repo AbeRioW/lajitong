@@ -49,6 +49,7 @@
 /* USER CODE BEGIN PV */
 uint8_t sr505_high_count = 0;  // SR505连续高电平计数
 uint8_t motor_active = 0;      // 电机是否正在动作
+uint8_t human_detected = 0;    // 是否检测到人体
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -109,27 +110,30 @@ int main(void)
     // SR505检测
     if (HAL_GPIO_ReadPin(sr505_GPIO_Port, sr505_Pin) == GPIO_PIN_SET) {
         sr505_high_count++;
-        if (sr505_high_count >= 5 && motor_active == 0) {
-            // 连续5次高电平，启动检测
-            sr505_high_count = 0;
-            motor_active = 1;
-            
-            // 启动HCSR04 CH1检测距离
-            HCSR04_Start();
-            HAL_Delay(200);
-            float distance1 = HCSR04_GetDistance();
-            
-            // 若距离小于40，转动电机90度
-            if (distance1 > 0 && distance1 < 40) {
-                ULN2003_Rotate(90);
-                HAL_Delay(1000);  // 等待1秒后可以复位
-                ULN2003_Rotate(-90);  // 可选：复位到原位
+        if (sr505_high_count >= 5) {
+            human_detected = 1;  // 标记检测到人体
+            if (motor_active == 0) {
+                // 连续5次高电平，启动检测
+                motor_active = 1;
+                
+                // 启动HCSR04 CH1检测距离
+                HCSR04_Start();
+                HAL_Delay(200);
+                float distance1 = HCSR04_GetDistance();
+                
+                // 若距离小于40，转动电机90度
+                if (distance1 > 0 && distance1 < 40) {
+                    ULN2003_Rotate(90);
+                    HAL_Delay(1000);  // 等待1秒后可以复位
+                    ULN2003_Rotate(-90);  // 可选：复位到原位
+                }
+                
+                motor_active = 0;
             }
-            
-            motor_active = 0;
         }
     } else {
         sr505_high_count = 0;  // 低电平重置计数
+        human_detected = 0;    // 清除人体检测标记
     }
     
     // 正常显示距离和高度
@@ -147,11 +151,18 @@ int main(void)
     sprintf(buffer1, "%.1f", distance1);
     sprintf(buffer2, "%.1f", distance2);
     
+    uint8_t* human_status = (uint8_t*)"no";
+    if (human_detected) {
+        human_status = (uint8_t*)"yes";
+    }
+    
     OLED_Clear();
     OLED_ShowString(0, 0, (uint8_t*)"Distance:", 8, 1);
     OLED_ShowString(60, 0, (uint8_t*)buffer1, 8, 1);
     OLED_ShowString(0, 8, (uint8_t*)"Height:", 8, 1);
     OLED_ShowString(45, 8, (uint8_t*)buffer2, 8, 1);
+    OLED_ShowString(0, 16, (uint8_t*)"human:", 8, 1);
+    OLED_ShowString(45, 16, human_status, 8, 1);
     OLED_Refresh();
     
     HAL_Delay(200);
