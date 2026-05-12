@@ -53,7 +53,9 @@ extern "C" {
 void Error_Handler(void);
 
 /* USER CODE BEGIN EFP */
-
+extern volatile uint8_t key1_flag;
+extern volatile uint8_t key2_flag;
+extern volatile uint8_t key3_flag;
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
@@ -69,6 +71,15 @@ void Error_Handler(void);
 #define ULN2003_IN2_GPIO_Port GPIOA
 #define ULN2003_IN1_Pin GPIO_PIN_7
 #define ULN2003_IN1_GPIO_Port GPIOA
+#define KEY1_Pin GPIO_PIN_12
+#define KEY1_GPIO_Port GPIOB
+#define KEY1_EXTI_IRQn EXTI15_10_IRQn
+#define KEY2_Pin GPIO_PIN_13
+#define KEY2_GPIO_Port GPIOB
+#define KEY2_EXTI_IRQn EXTI15_10_IRQn
+#define KEY3_Pin GPIO_PIN_14
+#define KEY3_GPIO_Port GPIOB
+#define KEY3_EXTI_IRQn EXTI15_10_IRQn
 #define sr505_Pin GPIO_PIN_8
 #define sr505_GPIO_Port GPIOA
 #define Trig1_Pin GPIO_PIN_7
